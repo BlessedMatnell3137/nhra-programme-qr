@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NHRA Prioritisation Programme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: formal, calm, official — a government meeting programme people check on their phones
+   IDEA: the printed conference programme card, with Zimbabwe flag stripes as its binding
+   PICTURE: the schedule itself — day tabs and large hanging times
+   COLOUR and TYPE: deep national green, gold support, red accent; Figtree 800 + Figtree
+   LAYOUT: green header band with flag stripe, sticky day tabs, one schedule column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1410);--ink:light-dark(#14201a,#e9efe9);--mute:light-dark(#5b6a61,#9fb0a5);--line:light-dark(#e3e9e4,#223129);--g:#00663a;--gd:#004d2b;--gold:#ffc800;--red:#d21034;--card:light-dark(#f4f8f5,#141e18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--g);color:#fff;padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(24px,4vw,40px);position:relative}
+.flag{display:flex;height:10px}.flag i{flex:1}
+.org{font-size:14px;font-weight:600;opacity:.9;margin-bottom:14px;display:flex;align-items:center;gap:10px}
+.org b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--g);font-size:13px;font-weight:800;flex:none}
+.hd h1{font-size:clamp(28px,6vw,48px);max-width:20ch}
+.hd p.sub{margin:10px 0 0;font-size:17px;opacity:.92}
+.meta{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:15px}
+.meta span{display:flex;gap:8px;align-items:center}
+.meta svg{flex:none}
+</style>
+<div class="flag" aria-hidden="true"><i style="background:var(--g)"></i><i style="background:var(--gold)"></i><i style="background:var(--red)"></i><i style="background:#111"></i><i style="background:var(--red)"></i><i style="background:var(--gold)"></i><i style="background:var(--g)"></i></div>
+<header class="hd">
+  <div class="org"><b>ZW</b>Ministry of Health and Child Care · Zimbabwe</div>
+  <h1>National Health Research Prioritisation &amp; Scoring Meeting</h1>
+  <p class="sub">Meeting programme</p>
+  <div class="meta">
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc800" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>7–11 December 2026</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc800" stroke-width="2"><path d="M12 22s7-6.5 7-12a7 7 0 1 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>Kadoma Ranch Hotel</span>
+    <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffc800" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Director of Ceremonies: TBA</span>
+  </div>
+</header>
+
+<style>
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px)}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 14px;min-height:44px;display:flex;flex-direction:column;justify-content:center;line-height:1.2}
+.tabs a b{font-size:15px}.tabs a small{font-size:13px;color:var(--mute)}
+.tabs a[aria-current=true]{background:var(--g);border-color:var(--g);color:#fff}.tabs a[aria-current=true] small{color:#ffe68a}
+.tabs a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+</style>
+<nav class="tabs" id="tabs" aria-label="Programme days"></nav>
+
+<style>
+main{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,40px) max(5vw,16px) 48px}
+.dh{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.dh h2{font-size:clamp(26px,4vw,34px)}.dh span{color:var(--mute);font-size:16px}
+ol.sch{list-style:none;margin:0;padding:0}
+.it{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:16px;padding:14px 0;border-top:1px solid var(--line)}
+.t{font-weight:800;font-size:18px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--g)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .t{color:#5fd39a}}
+:root[data-theme=dark] .t{color:#5fd39a}
+.t small{display:block;font-weight:600;font-size:13px;color:var(--mute)}
+.a{font-size:17px;font-weight:600}.f{color:var(--mute);font-size:15px;margin-top:2px}
+.brk{background:var(--card);border-radius:12px;border-top:0;margin:6px 0;padding-inline:14px;grid-template-columns:calc(7.2em - 14px) minmax(0,1fr)}
+.brk .a{font-weight:400;color:var(--mute)}.brk .t{color:var(--mute)}
+.now{box-shadow:inset 4px 0 0 var(--red);padding-left:12px}
+.now .a::after{content:"Now";margin-left:8px;font-size:13px;font-weight:800;color:#fff;background:var(--red);border-radius:6px;padding:1px 7px;vertical-align:2px}
+@media(max-width:480px){.it,.brk{grid-template-columns:1fr;gap:2px}.t small{display:inline;margin-left:6px}}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px;padding:20px max(5vw,16px) 32px;text-align:center}
+</style>
+<main id="day" aria-live="polite"></main>
+<footer>Ministry of Health and Child Care, Zimbabwe · Programme final draft of 06-12-26 · Times shown in 24-hour format</footer>
+
+<script>
+{
+const D=[
+ {d:"Monday",date:"7 December",iso:"2026-12-07",s:[
+  ["0830","0900","Arrival and registration of participants","Secretariat"],
+  ["","","National Anthem and Opening Prayer","All"],
+  ["0900","0910","Introductions","Mr W. Masakwa"],
+  ["0910","0920","Welcome remarks from the Acting PS, MoHCC","Dr S. Banda"],
+  ["0920","0925","Remarks by the Chief Director, Public Health","Dr C. Dhege"],
+  ["0925","0930","NHR&D TWG Chair remarks","Prof N. Midzi"],
+  ["0930","0935","OPC Health Advisor remarks","OPC Representative"],
+  ["0935","0940","Remarks from the Chairman of the Parliamentary Portfolio Committee on Health","Representative Hon. Dr Thokozani Khupe, MP"],
+  ["0940","0945","Health Service Commission","Dr C. Pasi"],
+  ["0945","0950","Remarks from WHO Official","WHO Official"],
+  ["0950","0955","Remarks from the representative of the Regulatory Bodies","Prof T. Kureya, MRCZ"],
+  ["0955","1000","Group photo","All"],
+  ["1000","1030","Tea break","",1],
+  ["1030","1040","Overview of the objectives and expected outcomes of the Health Research Prioritisation process","Prof A. Chideme-Munodawafa"],
+  ["1040","1110","The Road Travelled: the review and data collection process leading to scoring","Prof N. Midzi"],
+  ["1110","1150","Key guiding documents: NDS2, NHS 2026–2030, One Health Strategy","Mr T. Kadzere"],
+  ["1150","1200","Plenary session","Prof J. Mbanga"],
+  ["1200","1230","The process description: prioritisation methodology, criteria and scoring tools","Prof M. Chimbari"],
+  ["1230","1300","Plenary session","Mr M. Chidavaenzi"],
+  ["1300","1400","Lunch break","",1],
+  ["1400","1430","Definition of terms: clarity and agreement on important working terms","Prof E. Sibanda"],
+  ["1430","1500","Scoring process and analysis","Prof E. Sibanda"],
+  ["1500","1520","Introduction to breakout sessions: cleaning of research questions","Ms L.G. Dodzo"],
+  ["1520","1630","Breakout sessions: cleaning of research questions","Prof K. Chitindingu"],
+  ["1630","1700","Tea break & end of day","",1]]},
+ {d:"Tuesday",date:"8 December",iso:"2026-12-08",s:[
+  ["0800","0830","Registration","Secretariat"],
+  ["0830","1030","Breakout sessions: cleaning of research questions","Prof K. Chitindingu"],
+  ["1030","1100","Tea break","",1],
+  ["1100","1300","Research question rating in respective 4Ds","Prof E. Gomo"],
+  ["1300","1400","Lunch break","",1],
+  ["1400","1630","Research question rating in respective 4Ds","Prof E. Gomo"],
+  ["1630","1700","Tea break & end of day","",1]]},
+ {d:"Wednesday",date:"9 December",iso:"2026-12-09",s:[
+  ["0800","0830","Registration","Secretariat"],
+  ["0830","1000","Research question rating in respective 4Ds: clean up any gaps","Prof E. Gomo"],
+  ["1000","1030","Tea break","",1],
+  ["1030","1300","Group discussion: presentations from individual scoring","Dr G.T. Mubonani"],
+  ["1300","1400","Lunch break","",1],
+  ["1400","1630","Group discussion: presentations from individual scoring","Dr G.T. Mubonani"],
+  ["1630","1700","Tea break & end of day","",1]]},
+ {d:"Thursday",date:"10 December",iso:"2026-12-10",s:[
+  ["0800","0830","Registration","Secretariat"],
+  ["0830","1000","Plenary discussion: presentations from group submissions","Prof C. Masimirembwa"],
+  ["1000","1030","Tea break","",1],
+  ["1030","1300","Plenary discussion: presentations from group submissions","Prof C. Masimirembwa"],
+  ["1300","1400","Lunch break","",1],
+  ["1400","1630","Presentation of research ranking from each domain","Prof C. Ndlovu"],
+  ["1630","1700","Tea break & end of day","",1]]},
+ {d:"Friday",date:"11 December",iso:"2026-12-11",s:[
+  ["0800","0830","Registration","Secretariat"],
+  ["0830","1000","Presentation of identified research priorities","Prof P. Ndarukwa"],
+  ["1000","1030","Tea break","",1],
+  ["1030","1300","Plenary session","Dr V. Ruhanya"],
+  ["1300","1400","Lunch break","",1],
+  ["1400","1545","Key takeaways and next steps","Dr C. Dhege"],
+  ["1545","1600","Vote of thanks & closing remarks","Dr M. Siamchembu"],
+  ["1600","1630","Tea break & end of day","",1]]}
+];
+const esc=x=>String(x).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=t=>t?t.slice(0,2)+":"+t.slice(2):"";
+// Harare time (UTC+2) regardless of viewer's zone
+const h=new Date(Date.now()+2*3600e3);
+const todayIso=h.toISOString().slice(0,10);
+const nowHM=h.toISOString().slice(11,16).replace(":","");
+const tabs=document.getElementById("tabs"),main=document.getElementById("day");
+tabs.innerHTML=D.map((x,i)=>`<a href="#day-${i+1}" id="tab-${i+1}"><b>Day ${i+1}</b><small>${esc(x.d.slice(0,3))} ${esc(x.date)}</small></a>`).join("");
+function show(){
+  let m=/^#day-([1-5])$/.exec(location.hash),i;
+  if(m)i=+m[1]-1;else{i=D.findIndex(x=>x.iso===todayIso);if(i<0)i=0}
+  const x=D[i];
+  [...tabs.children].forEach((a,k)=>a.setAttribute("aria-current",k===i?"true":"false"));
+  main.innerHTML=`<div class="dh"><h2>Day ${i+1}</h2><span>${esc(x.d)}, ${esc(x.date)} 2026</span></div><ol class="sch">`+
+   x.s.map(([a,b,act,fac,br])=>{
+     const now=x.iso===todayIso&&a&&nowHM>=a&&nowHM<b;
+     return `<li class="it${br?" brk":""}${now?" now":""}"><div class="t">${fmt(a)||"&nbsp;"}${b?`<small>to ${fmt(b)}</small>`:""}</div><div><div class="a">${esc(act)}</div>${fac?`<div class="f">${esc(fac)}</div>`:""}</div></li>`}).join("")+"</ol>";
+  document.getElementById("tab-"+(i+1)).scrollIntoView({block:"nearest",inline:"nearest"});
+}
+window.addEventListener("hashchange",()=>{show();window.scrollTo({top:0})});
+show();
+}
+</script>
+</body>
+</html>
